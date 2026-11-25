@@ -103,3 +103,50 @@ test('reduced motion: the search reports its result without animation delays', a
     timeout: 1_500,
   });
 });
+
+test('manual and automatic walks agree when the endpoints coincide on either graph', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await ready(page);
+  for (const ell of [2, 3]) {
+    await page.locator(`input[name="ell"][value="${ell}"]`).check();
+    await page.locator('#sel-target').selectOption(await page.locator('#sel-start').inputValue());
+    await page.locator('#btn-walk-self').click();
+    await expect(page.locator('#path-status')).toContainText('0 steps');
+    await expect(page.locator('#walk-buttons button')).toHaveCount(0);
+    await expect(page.locator('.hl-start.hl-target')).toHaveAccessibleName(/start and target/);
+
+    await page.locator('#btn-bfs-run').click();
+    await expect(page.locator('#path-status')).toContainText('0-step path after touching 1 of 37');
+    await expect(page.locator('#atlas-svg .edge.hl-path')).toHaveCount(0);
+    await expect(page.locator('#path-status')).not.toContainText('2¹²⁸');
+    await page.locator('#btn-shuffle').click();
+    await page.locator('#btn-walk-self').click();
+    await expect(page.locator('#walk-buttons button').first()).toBeVisible();
+  }
+});
+
+test('the tour takes over the graph from a walk, a stepped search, or an animation', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await ready(page);
+  await page.clock.install();
+  const path = page.locator('#path-status');
+  const tour = page.locator('#problem-status');
+  await page.locator('#btn-walk-self').click();
+  await page.locator('.tour-nav .num').first().click();
+  await expect(page.locator('#walk-buttons button')).toHaveCount(0);
+  await expect(path).toContainText('showing the tour');
+
+  await page.locator('#btn-bfs-step').click();
+  await expect(tour).toContainText('again');
+  await page.locator('#problem-widget button').first().click();
+  await page.locator('#btn-bfs-step').click();
+  await expect(path).toContainText('armed');
+
+  await page.locator('#btn-bfs-run').click();
+  await expect(path).toContainText('Searching');
+  await page.locator('#problem-widget button').first().click();
+  await page.clock.runFor(7_000);
+  await expect(path).toContainText('showing the tour');
+  await expect(tour).toContainText('search from the start visited');
+  await expect(page.locator('#atlas-svg .edge.hl-path')).toHaveCount(stepCount(await tour.innerText()));
+});

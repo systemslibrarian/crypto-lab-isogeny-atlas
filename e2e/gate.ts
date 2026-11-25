@@ -464,6 +464,12 @@ async function driveAtlas(page: Page, theme: string): Promise<void> {
  * at the end.
  */
 async function drivePathfinder(page: Page, theme: string): Promise<void> {
+  // The inspector just assigned the same curve to both endpoints.
+  await page.locator('#btn-walk-self').click();
+  await expect(page.locator('#path-status')).toContainText('0 steps');
+  await expect(page.locator('#walk-buttons')).toBeEmpty();
+  await scan(page, `${theme} / manual walk already at the target`);
+  await page.locator('#btn-shuffle').click();
   await page.locator('#btn-walk-self').click();
   await expect(page.locator('#walk-buttons button').first()).toBeVisible();
   await scan(page, `${theme} / manual walk armed, neighbour buttons rendered`);

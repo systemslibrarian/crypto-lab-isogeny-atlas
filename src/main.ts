@@ -178,6 +178,7 @@ selStart.value = String(J1728);
   selTarget.value = String(far);
 }
 
+let pathfinderHasGraph = false;
 let animTimer: number | null = null;
 let stepState: { result: BfsResult; next: number } | null = null;
 let manual: { here: number; steps: number } | null = null;
@@ -192,17 +193,31 @@ const markEndpoints = (): { s: number; t: number } => {
   const t = Number(selTarget.value);
   view.addNodeClass(s, 'hl-start');
   view.addNodeClass(t, 'hl-target');
-  view.setNodeState(s, 'start of search');
-  view.setNodeState(t, 'target of search');
+  if (s === t) {
+    view.setNodeState(s, 'start and target of search');
+  } else {
+    view.setNodeState(s, 'start of search');
+    view.setNodeState(t, 'target of search');
+  }
   return { s, t };
 };
 
-const resetSearch = (msg = 'Cleared.'): void => {
+const stopSearch = (): void => {
   if (animTimer !== null) window.clearInterval(animTimer);
   animTimer = null;
   stepState = null;
   manual = null;
   walkButtons.replaceChildren();
+};
+
+const resetSearch = (msg = 'Cleared.'): void => {
+  stopSearch();
+  if (!pathfinderHasGraph) {
+    const tourStatus = $('#problem-status');
+    tourStatus.textContent = 'Use this problem’s controls to show it on the graph again.';
+    tourStatus.className = 'status';
+  }
+  pathfinderHasGraph = true;
   view.clearHighlights();
   markEndpoints();
   setStatus(msg);
@@ -225,8 +240,7 @@ const finishSearch = (
   const pretty = path.map((v) => show(atlas.nodes[v])).join(' → ');
   setStatus(
     `Found a ${path.length - 1}-step path after touching ${visited} of ${atlas.nodes.length} curves ` +
-      `(frontier flooded ${layers.length - 1} layers): ${pretty}. ` +
-      `Same flood at p ≈ 2²⁵⁶ would touch ~2¹²⁸ curves — that gap is the cryptography.`,
+      `(target distance ${layers.length - 1}): ${pretty}.`,
     'good',
   );
 };
@@ -323,9 +337,13 @@ const renderManualButtons = (): void => {
 
 $('#btn-walk-self').addEventListener('click', () => {
   resetSearch();
-  const { s } = markEndpoints();
-  manual = { here: s, steps: 0 };
+  const { s, t } = markEndpoints();
   view.addNodeClass(s, 'hl-here');
+  if (s === t) {
+    setStatus('Start and target are the same curve. You reached the target in 0 steps.', 'good');
+    return;
+  }
+  manual = { here: s, steps: 0 };
   setStatus(
     'Manual mode: walk edge by edge using the buttons below (or watch the graph as you go).',
   );
@@ -408,6 +426,16 @@ function renderProblem(i: number): void {
   wireWidget(p.n);
 }
 
+function showTourGraph(): void {
+  if (pathfinderHasGraph) {
+    stopSearch();
+    view.clearHighlights();
+    setStatus('The graph is showing the tour. Start a new walk or search to use it here.');
+    pathfinderHasGraph = false;
+  }
+  setEll(2);
+}
+
 function showProblem(i: number): void {
   current = i;
   numButtons.forEach((b, k) => {
@@ -416,7 +444,7 @@ function showProblem(i: number): void {
   });
   // The tour's structures are all computed in the 2-isogeny graph; keep the
   // displayed edge set (and its radio) in sync so every highlighted edge exists.
-  setEll(2);
+  showTourGraph();
   view.clearHighlights();
   renderProblem(i);
 }
@@ -440,8 +468,8 @@ function wireWidget(n: number): void {
   // If the user flips to 3-isogenies mid-tour, any widget interaction first
   // restores the 2-isogeny view the tour computes in (capture phase runs
   // before the widget handlers highlight anything).
-  wrap.addEventListener('click', () => setEll(2), true);
-  wrap.addEventListener('input', () => setEll(2), true);
+  wrap.addEventListener('click', showTourGraph, true);
+  wrap.addEventListener('input', showTourGraph, true);
   const p = PROBLEMS[n - 1];
   const btn = document.createElement('button');
   btn.type = 'button';
@@ -470,7 +498,7 @@ function wireWidget(n: number): void {
         const r = bfsPath(atlas.adj2, a, b);
         view.highlightPath(r.path!, 'hl-path');
         say(
-          `Revealed: ${r.path!.map((v) => show(atlas.nodes[v])).join(' → ')} — ${r.path!.length - 1} steps, found by flooding ${r.visited} of 37 curves. At p ≈ 2²⁵⁶, that flood is ~2¹²⁸ curves.`,
+          `Revealed: ${r.path!.map((v) => show(atlas.nodes[v])).join(' → ')} — ${r.path!.length - 1} steps. The search from the start visited ${r.visited} of 37 curves.`,
           'good',
         );
       });

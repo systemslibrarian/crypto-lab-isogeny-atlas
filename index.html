@@ -326,11 +326,10 @@
         <span class="kicker">Exhibit 2</span>
         <h2 id="ex2-h">Find the path — feel the hard problem</h2>
         <p class="lede">
-          Pick two curves and try to walk from one to the other by clicking neighbors —
-          you are now doing, by hand, the exact task whose difficulty protects
-          isogeny-based signatures. Then let breadth-first search do it and watch how much
-          of the graph it has to flood: that flood is what costs ~√p steps, hopeless when
-          p has 256 bits.
+          Pick two curves and walk between them by clicking neighbors. Then run
+          breadth-first search from the start. How many curves does it visit to find
+          a shortest path? If the target is far away, this one-ended search can visit
+          every curve in the graph.
         </p>
         <div class="controls-row">
           <label for="sel-start">Start</label>
@@ -363,9 +362,9 @@
             This graph has 37 vertices because p = 431 and the vertex count is always
             ⌊p/12⌋ + ε. The graph is an expander: short paths <em>exist</em> between any
             two vertices (here, at most 7 steps) — the hardness is purely about
-            <em>finding</em> them. The best known generic attack meets in the middle at
-            cost about √p; quantum algorithms improve on that somewhat, but no known
-            attack is efficient:
+            <em>finding</em> them. The table estimates work for a different search.
+            It starts from both endpoints and meets in the middle, with a generic
+            work estimate on the order of √p.
           </p>
           <!-- tabindex + role + label, like the graph pan surface and the
                adjacency dump above. At 380px this table is 480px wide inside a
@@ -377,17 +376,16 @@
             class="table-scroll"
             tabindex="0"
             role="region"
-            aria-label="Scale table — how the graph and the best known attacks grow with the prime"
+            aria-label="Scale table for graph size and generic meet-in-the-middle work"
           ><table class="scale-table">
             <caption class="visually-hidden">
-              How the graph and attack costs scale with the prime
+              Graph sizes and rough meet-in-the-middle work estimates
             </caption>
             <thead>
               <tr>
                 <th scope="col">Prime p</th>
                 <th scope="col">Vertices (~p/12)</th>
                 <th scope="col">Meet-in-middle (~√p)</th>
-                <th scope="col">Feasible?</th>
               </tr>
             </thead>
             <tbody>
@@ -395,25 +393,24 @@
                 <td>431 (this page)</td>
                 <td>37</td>
                 <td>~2⁴ work</td>
-                <td>instant — you just did it</td>
               </tr>
               <tr>
                 <td>~2⁶⁴</td>
                 <td>~2⁶⁰</td>
                 <td>~2³² work</td>
-                <td>minutes on a laptop</td>
               </tr>
               <tr>
-                <td>~2²⁵⁶ (SQIsign)</td>
+                <td>~2²⁵⁶ (illustrative prime)</td>
                 <td>~2²⁵²</td>
                 <td>~2¹²⁸ work</td>
-                <td>beyond any conceivable computer</td>
               </tr>
             </tbody>
           </table></div>
           <p class="problem-refs">
-            Costs are the standard generic estimates; scheme-specific security also
-            depends on the problems in Exhibit 3.
+            The work estimates omit constant factors and do not give a running time
+            on a particular machine. The visited-curve count above comes from the
+            one-ended search on this page.
+            <a href="https://www.math.auckland.ac.nz/~sgal018/ECC2012.pdf">Steven Galbraith, <cite>Random walks in cryptography</cite></a>.
           </p>
         </details>
       </section>

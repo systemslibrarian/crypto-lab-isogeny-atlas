@@ -54,8 +54,10 @@ crypto.**
    and the raw adjacency list. Square vertices mark the `GF(431)` "spine".
 2. **Find the path — feel the hard problem.** Walk from curve to curve by hand,
    then let breadth-first search flood the graph (animated or step-by-step) and
-   compare your route to the optimum. A scaling table shows why the same search
-   is hopeless at p ≈ 2²⁵⁶.
+   compare your route to the optimum. If both endpoints are the same, the walk is
+   complete in zero steps. The result reports how many vertices the one-ended
+   search visited. A separate table illustrates generic meet-in-the-middle work
+   at larger primes.
 3. **The seven open problems**, each as a structure on the graph, with
    newcomer-first text and a "precise problem & stakes" expert layer:
    path-finding · the endomorphism ring · one endomorphism · fixed-degree
