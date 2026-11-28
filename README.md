@@ -146,7 +146,7 @@ such on the page.
 ```bash
 npm install
 npm run dev        # Vite dev server
-npm test           # Vitest — 56 unit tests incl. the spec KATs
+npm test           # Vitest — unit tests incl. the spec KATs
 npm run build      # typecheck + production build
 npm run test:a11y  # Playwright: axe WCAG gate (both themes) + behavior + mobile suites (port 4329)
 ```
@@ -159,7 +159,7 @@ npm run test:a11y  # Playwright: axe WCAG gate (both themes) + behavior + mobile
 
 ## Build & Verify
 
-- **56 Vitest unit tests**, colocated in `src/`, including **17 numbered spec
+- **Vitest unit tests**, colocated in `src/`, including **17 numbered spec
   KATs**: classical CM identities for Φ₂/Φ₃ in exact integers
   (e.g. `Φ₂(1728, 66³) = 0`, `Φ₂(8000, 8000) = 0`, `Φ₃(0, −12288000) = 0`),
   the 37-vertex count, the Eichler mass formula `Σ 1/|Aut| = (p−1)/24`,
@@ -185,8 +185,7 @@ npm run test:a11y  # Playwright: axe WCAG gate (both themes) + behavior + mobile
 ## Performance
 
 The whole graph — two rounds of polynomial factorization over `GF(431²)` for
-37 vertices — computes in under ~150 ms in the browser at page load; the
-timing is displayed live in Exhibit 1.
+37 vertices — is computed when the page loads. Exhibit 1 displays the elapsed time for that run in your browser.
 
 ---
 

@@ -16,7 +16,7 @@ export interface Problem {
   readonly precise: string;
   /**
    * Rendered model-boundary note (HTML) for widgets whose walk semantics are a
-   * teaching simplification of the kernel-labelled objects (Problems 4, 5, 7).
+   * teaching simplification of the kernel-labelled objects in the tour.
    */
   readonly boundary?: string;
   readonly refs: ReadonlyArray<{ label: string; url: string }>;
@@ -24,13 +24,17 @@ export interface Problem {
   readonly action: string;
 }
 
+const vertexWalkNote =
+  '<strong>Model note.</strong> The highlighted sequence lists curve vertices. Parallel isogenies can join the same pair. Computing a particular map also requires choosing the edges and representing their kernels or maps.';
+
 export const PROBLEMS: readonly Problem[] = [
   {
     n: 1,
+    boundary: vertexWalkNote,
     title: 'The Path-Finding Problem',
     tagline: 'a path between two vertices',
     plain:
-      'Given two curves in the atlas, find any isogeny between them — any path at all. This is the bedrock: if someone finds a fast way to do it, essentially all of isogeny-based cryptography falls at once. The atlas searches from the start curve. At p ≈ 2²⁵⁶ a different generic graph search, meet-in-the-middle, has a √p ≈ 2¹²⁸ work estimate; specialized 2026 algebraic research reports a smaller asymptotic exponent, with major memory and overhead qualifications.',
+      'Given two curves in the atlas, find any isogeny between them — any path at all. A fast algorithm for the underlying path problem would affect constructions that rely on its hardness. The atlas searches from the start curve. At p ≈ 2²⁵⁶ a different generic graph search, meet-in-the-middle, has a √p ≈ 2¹²⁸ work estimate; specialized 2026 algebraic research reports a smaller asymptotic exponent, with major memory and overhead qualifications.',
     precise:
       '<p><strong>Problem.</strong> Given two supersingular elliptic curves E₁, E₂ over GF(p²), output an isogeny φ : E₁ → E₂ (equivalently, a path in the ℓ-isogeny graph) in some efficient representation.</p><p><strong>What is known.</strong> Generic meet-in-the-middle attacks cost Õ(√p); quantum algorithms have separate memory and hardware qualifications. The 2021 GRH-qualified reduction uses suitable maximal-order representations for both endpoint rings. Knowing only one endpoint ring does not solve arbitrary path-finding. Paths <em>exist</em> in abundance (these graphs are Ramanujan expanders with diameter O(log p)); the hardness is entirely about finding one.</p><p><strong>Stakes.</strong> This is the assumption beneath the CGL hash and, via the reductions in Problems 2–3, beneath SQIsign — the isogeny signature scheme in NIST’s post-quantum on-ramp.</p><p><strong>Research update (2026-10-12).</strong> <a href="https://eprint.iacr.org/2026/1486">Wesolowski, July 20, 2026 preprint</a> originally gave time and memory p^(1/3+o(1)) under a smoothness heuristic; see the theoretical update below. <a href="https://arxiv.org/abs/2609.22018v1">Delgado, September 18, 2026, v1</a> is an unrefereed preprint claiming the same exponent unconditionally via OneEnd. These are specialized algebraic results, not the cost of this toy graph search. Large overhead and memory matter; p^(1/3) is still exponential in log(p). Unrestricted-degree results do not automatically solve a prescribed-degree instance or imply a concrete break of deployed parameter sets.</p><p class="isogeny-theory-update"><strong>Theoretical update — 31 October 2026.</strong> Ouyang, Wei and Xu report smoothness bounds that remove the heuristic from Wesolowski’s asymptotic p^(1/3+o(1)) endomorphism-ring algorithm. This is a theoretical result in a preprint, not demonstrated production SQIsign key recovery. It does not remove the separate memory, overhead and parallelization assumptions in concrete cost estimates, or make this toy graph search a measurement of those costs. <a href="https://eprint.iacr.org/2026/2677">Ouyang, Wei and Xu, ePrint 2026/2677</a> (received 29 October; approved 31 October 2026).</p><p class="isogeny-cost-update"><strong>Concrete costs — 30 October 2026 revision.</strong> The 30 October 2026 revision of Maher Mamah’s preprint (ePrint 2026/1821) revises concrete cost estimates for the newer isogeny-path algorithm. In the practical memory ranges studied, its expected advantage is concentrated at NIST Level I; substantial parallelization can change that comparison. These are heuristic estimates conditional on memory and parallelization assumptions, not demonstrated production SQIsign key recovery. The small graph experiments here do not measure those attack costs. <a href="https://eprint.iacr.org/2026/1821">Mamah, ePrint 2026/1821 (preprint)</a>.</p>',
     refs: [
@@ -47,10 +51,11 @@ export const PROBLEMS: readonly Problem[] = [
   },
   {
     n: 2,
+    boundary: vertexWalkNote,
     title: 'The Endomorphism Ring Problem',
     tagline: 'all the cycles through one vertex',
     plain:
-      'Every closed loop through a vertex is an isogeny from that curve back to itself — an endomorphism. Collect enough independent loops and you have computed the curve’s endomorphism ring, its complete algebraic fingerprint. Computing that ring for a given curve is provably just as hard as finding paths: the two problems stand or fall together.',
+      'A closed sequence of isogeny maps composes to an endomorphism. The widget draws closed walks through a vertex. Computing the ring requires additional algebraic data, including generators. Computing that ring for a given curve is provably just as hard as finding paths: the two problems stand or fall together.',
     precise:
       '<p><strong>Problem.</strong> Given a supersingular curve E over GF(p²), compute its endomorphism ring End(E) — a maximal order in the quaternion algebra B<sub>p,∞</sub> — say by four endomorphisms forming a ℤ-basis.</p><p><strong>What is known.</strong> Path-finding and endomorphism-ring computation are equivalent — proved under GRH by Wesolowski (FOCS 2021), building on Eisenträger–Hallgren–Lauter–Morrison–Petit, and since made unconditional by Page–Wesolowski. Under the Deuring correspondence, knowing End(E) unlocks the quaternion world where path-finding is easy (KLPT). No subexponential algorithm is known for an arbitrary curve.</p><p><strong>Stakes.</strong> SQIsign’s secret key <em>is</em> knowledge of an endomorphism ring; this problem is its security floor.</p>',
     refs: [
@@ -67,10 +72,11 @@ export const PROBLEMS: readonly Problem[] = [
   },
   {
     n: 3,
+    boundary: vertexWalkNote,
     title: 'The One Endomorphism Problem',
     tagline: 'a single cycle through a vertex',
     plain:
-      'Surely finding just one loop through a vertex is easier than finding all of them? Remarkably, no: Page and Wesolowski proved that computing even a single non-trivial endomorphism of a curve is as hard as computing its whole endomorphism ring. One loop is the thread that unravels the entire sweater.',
+      'The drawing shows one closed walk. The mathematical problem asks for a map from the curve to itself that is more than scalar multiplication. Page and Wesolowski relate computing such a map to computing the whole endomorphism ring.',
     precise:
       '<p><strong>Problem.</strong> Given a supersingular curve E, find one endomorphism of E that is not multiplication-by-m for any integer m — as a single cycle in the graph, one closed walk based at E.</p><p><strong>What is known.</strong> Page–Wesolowski (Eurocrypt 2024) reduced the full endomorphism-ring problem to this one: from a single non-scalar endomorphism one can, with polynomially many self-reductions, recover the whole ring. So Problems 1, 2 and 3 form one equivalence class of hardness. Specialized 2026 work improves the generic exponent asymptotically; concrete costs and prescribed-degree problems require separate analysis.</p><p><strong>Stakes.</strong> Security proofs prefer weak-looking assumptions; this equivalence means schemes can lean on "no one can find even one endomorphism" — the weakest of the three formulations — at no loss.</p><p><strong>Research update (2026-10-12).</strong> <a href="https://eprint.iacr.org/2026/1486">Wesolowski, July 20, 2026 preprint</a> originally gave time and memory p^(1/3+o(1)) under a smoothness heuristic; see the theoretical update below. <a href="https://arxiv.org/abs/2609.22018v1">Delgado, September 18, 2026, v1</a> is an unrefereed preprint claiming the same exponent unconditionally via OneEnd. These are specialized algebraic results, not the cost of this toy graph search. Large overhead and memory matter; p^(1/3) is still exponential in log(p). Unrestricted-degree results do not automatically solve a prescribed-degree instance or imply a concrete break of deployed parameter sets.</p><p class="isogeny-theory-update"><strong>Theoretical update — 31 October 2026.</strong> Ouyang, Wei and Xu report smoothness bounds that remove the heuristic from Wesolowski’s asymptotic p^(1/3+o(1)) endomorphism-ring algorithm. This is a theoretical result in a preprint, not demonstrated production SQIsign key recovery. It does not remove the separate memory, overhead and parallelization assumptions in concrete cost estimates, or make this toy graph search a measurement of those costs. <a href="https://eprint.iacr.org/2026/2677">Ouyang, Wei and Xu, ePrint 2026/2677</a> (received 29 October; approved 31 October 2026).</p><p class="isogeny-cost-update"><strong>Concrete costs — 30 October 2026 revision.</strong> The 30 October 2026 revision of Maher Mamah’s preprint (ePrint 2026/1821) revises concrete cost estimates for the newer isogeny-path algorithm. In the practical memory ranges studied, its expected advantage is concentrated at NIST Level I; substantial parallelization can change that comparison. These are heuristic estimates conditional on memory and parallelization assumptions, not demonstrated production SQIsign key recovery. The small graph experiments here do not measure those attack costs. <a href="https://eprint.iacr.org/2026/1821">Mamah, ePrint 2026/1821 (preprint)</a>.</p>',
     refs: [
@@ -146,7 +152,7 @@ export const PROBLEMS: readonly Problem[] = [
     title: 'Collisions, or Cycles From Nowhere',
     tagline: 'two different paths, same endpoints',
     plain:
-      'Two different paths between the same two curves glue into a loop — an endomorphism. On this toy graph the collision-finder below finds such a pair instantly, by brute force. At real size, finding any collision starting from a curve of unknown endomorphism ring is believed as hard as Problem 3 — which is precisely the collision resistance of the isogeny hash from Problem 5.',
+      'Two different paths between the same two curves glue into a loop — an endomorphism. On this toy graph the collision-finder below finds such a pair instantly, by brute force. For kernel-labelled walks, a collision can yield information about an endomorphism. The search here measures only this small graph.',
     boundary:
       '<strong>Model note.</strong> The collision finder enumerates the same simplified bit walk as Problem 5 (parallel edges collapsed, self-loops skipped, canonical neighbor order, and non-backtracking by previous vertex except across a multiplicity-≥2 edge). The collision it exhibits is real — two genuinely different walks in the genuine graph with the same endpoint, checked to be different paths and not merely different bit-strings — but the walk model is the teaching simplification, not a kernel-labelled CGL transition system.',
     precise:

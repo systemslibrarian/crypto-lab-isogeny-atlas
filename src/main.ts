@@ -411,12 +411,13 @@ function renderProblem(i: number): void {
     <span class="problem-tagline">On the graph: ${p.tagline} · shown on the 2-isogeny graph</span>
     <h3>Problem ${p.n} — ${p.title}</h3>
     <p>${p.plain}</p>
+    ${p.n <= 3 ? `<p class="model-note">${p.boundary}</p>` : ''}
     <div class="controls-row" id="problem-widget"></div>
     <p id="problem-status" class="status" role="status" aria-live="polite"></p>
     <details>
       <summary>The precise problem &amp; its stakes</summary>
       ${p.precise}
-      ${p.boundary ? `<p class="model-note">${p.boundary}</p>` : ''}
+      ${p.n > 3 && p.boundary ? `<p class="model-note">${p.boundary}</p>` : ''}
       <p class="problem-refs">
         Read more: ${p.refs
           .map((r) => `<a href="${r.url}">${r.label}</a>`)
@@ -521,13 +522,13 @@ function wireWidget(n: number): void {
         const classes = ['hl-path', 'hl-path-b', 'hl-set'];
         cycles.forEach((cyc, i) => view.highlightPath(cyc, classes[i % classes.length]));
         const desc = cycles
-          .map((cyc) => `length ${cyc.length - 1} (an endomorphism of degree 2^${cyc.length - 1})`)
+          .map((cyc) => `${cyc.length - 1} graph steps`)
           .join('; ');
         say(
           `${cycles.length} closed walk(s) through ${nodeName(base)}: ${desc}. ` +
             (n === 2
-              ? 'Enough independent cycles pin down the whole ring — computing it for an arbitrary curve is the open problem.'
-              : 'Even ONE such loop, for an arbitrary curve, is provably as hard as computing the entire ring (Page–Wesolowski).'),
+              ? 'The highlights record vertex walks. Computing a ring basis requires explicit endomorphisms.'
+              : 'The highlight records a vertex walk. The algebraic problem requires an explicit non-scalar endomorphism.'),
           'good',
         );
       });

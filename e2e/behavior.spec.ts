@@ -150,3 +150,15 @@ test('the tour takes over the graph from a walk, a stepped search, or an animati
   await expect(tour).toContainText('search from the start visited');
   await expect(page.locator('#atlas-svg .edge.hl-path')).toHaveCount(stepCount(await tour.innerText()));
 });
+
+test('the first three widgets distinguish their vertex sequences from maps', async ({ page }) => {
+  await ready(page);
+  for (let i = 0; i < 3; i++) {
+    await page.locator('.tour-nav .num').nth(i).click();
+    const panel = page.locator('#problem-panel');
+    await expect(panel.locator('.model-note')).toBeVisible();
+    await expect(panel.locator('.model-note')).toContainText('vertices');
+    await panel.locator('#problem-widget button').click();
+    if (i > 0) await expect(panel.locator('#problem-status')).toContainText('graph steps');
+  }
+});
