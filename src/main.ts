@@ -522,10 +522,13 @@ function wireWidget(n: number): void {
         const classes = ['hl-path', 'hl-path-b', 'hl-set'];
         cycles.forEach((cyc, i) => view.highlightPath(cyc, classes[i % classes.length]));
         const desc = cycles
-          .map((cyc) => `${cyc.length - 1} graph steps`)
+          .map((cycle) => {
+            const steps = cycle.length - 1;
+            return `${steps} graph step${steps === 1 ? '' : 's'}`;
+          })
           .join('; ');
         say(
-          `${cycles.length} closed walk(s) through ${nodeName(base)}: ${desc}. ` +
+          `${cycles.length} closed walk${cycles.length === 1 ? '' : 's'} through ${nodeName(base)}: ${desc}. ` +
             (n === 2
               ? 'The highlights record vertex walks. Computing a ring basis requires explicit endomorphisms.'
               : 'The highlight records a vertex walk. The algebraic problem requires an explicit non-scalar endomorphism.'),
