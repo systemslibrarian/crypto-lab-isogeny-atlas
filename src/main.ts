@@ -27,6 +27,7 @@ import {
 import { curveFromJ } from './math/curve';
 import { AtlasView } from './ui/atlas';
 import { PROBLEMS } from './ui/problems';
+import { mountExhibitStrip } from './ui/exhibit-strip';
 
 const $ = <T extends HTMLElement>(sel: string): T => {
   const node = document.querySelector<T>(sel);
@@ -647,3 +648,4 @@ function wireWidget(n: number): void {
 /* initialize */
 markEndpoints();
 showProblem(0);
+mountExhibitStrip();
