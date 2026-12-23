@@ -8,7 +8,7 @@
     "officialSource": "https://eprint.iacr.org/2026/1431",
     "linkLabel": "ePrint 2026/1431",
     "noDoiReason": "A Cryptology ePrint Archive preprint: OpenAlex lists it with no DOI, and the Master Catalog records no verified DOI for it.",
-    "note": "Collects expert write-ups of the foremost open problems of isogeny-based cryptography; Exhibit 3 follows its framing of seven problems, and its precise statements are the ones the page paraphrases."
+    "note": "Collects expert write-ups of the foremost open problems of isogeny-based cryptography; Exhibit 3 follows its seven-problem framing in its own teaching paraphrase, and the paper gives the experts' precise statements."
   },
   {
     "label": "Original isogeny-graph hash",
@@ -24,7 +24,7 @@
     "doi": "10.1007/s10623-014-0010-1",
     "catalogId": "ARX-1310.7789v1",
     "checkedUtc": "2026-12-23",
-    "note": "Gives an algorithm, with its running time, for finding an isogeny between two supersingular curves defined over the prime field, the square spine vertices of Exhibit 1 and Problem 6: a path-finding attack on that subgraph, where Exhibit 2 searches the whole graph by brute force."
+    "note": "Gives an algorithm, with its running time, for finding an isogeny between two supersingular curves defined over the prime field, the square spine vertices of Exhibit 1 and Problem 6: a path-finding attack on that subgraph, where Exhibit 2 searches the whole graph by breadth-first search."
   },
   {
     "label": "Path-finding and endomorphism rings are equivalent",
