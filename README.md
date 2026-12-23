@@ -151,11 +151,32 @@ npm run build      # typecheck + production build
 npm run test:a11y  # Playwright: axe WCAG gate (both themes) + behavior + mobile suites (port 4329)
 ```
 
+## Further reading
+
+<!-- BEGIN GENERATED FURTHER READING -->
+
+The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.
+
+- **Survey of the seven open problems.** Wouter Castryck, Luca De Feo, Steven D. Galbraith, Péter Kutas, Krijn Reijnders, Benjamin Wesolowski. The Isogeny Problems. Cryptology ePrint Archive, Paper 2026/1431, 2026. [ePrint 2026/1431](https://eprint.iacr.org/2026/1431). Collects expert write-ups of the foremost open problems of isogeny-based cryptography; Exhibit 3 follows its framing of seven problems, and its precise statements are the ones the page paraphrases.
+- **Original isogeny-graph hash.** Denis X. Charles, Kristin E. Lauter, Eyal Z. Goren. Cryptographic Hash Functions from Expander Graphs. Journal of Cryptology 22(1), pp. 93–113, 2009. [doi:10.1007/s00145-007-9002-x](https://doi.org/10.1007/s00145-007-9002-x). Proposes collision-resistant hash functions built from walks on expander graphs, among them the graph of supersingular elliptic curves and their isogenies that Exhibit 1 computes; Problem 5 walks a simplified form of this hash, and a collision of the kind Problem 7 finds by brute force is what would break it.
+- **Path-finding between curves over the prime field.** Christina Delfs, Steven D. Galbraith. Computing Isogenies between Supersingular Elliptic Curves over F_p. Designs, Codes and Cryptography 78(2), pp. 425–440, 2016. [doi:10.1007/s10623-014-0010-1](https://doi.org/10.1007/s10623-014-0010-1). Gives an algorithm, with its running time, for finding an isogeny between two supersingular curves defined over the prime field, the square spine vertices of Exhibit 1 and Problem 6: a path-finding attack on that subgraph, where Exhibit 2 searches the whole graph by brute force.
+- **Path-finding and endomorphism rings are equivalent.** Benjamin Wesolowski. The supersingular isogeny path and endomorphism ring problems are equivalent. 2021 IEEE 62nd Annual Symposium on Foundations of Computer Science (FOCS), pp. 1100–1111, 2022. [doi:10.1109/focs52979.2021.00109](https://doi.org/10.1109/focs52979.2021.00109). Proves, assuming the generalised Riemann hypothesis, that finding a path in the isogeny graph and computing a curve's endomorphism ring are equivalent problems, the link between Problems 1 and 2; its rigorous quaternion path-finding algorithm is also a cryptanalytic tool.
+- **Key-recovery attack on SIDH.** Wouter Castryck, Thomas Decru. An Efficient Key Recovery Attack on SIDH. Advances in Cryptology – EUROCRYPT 2023, LNCS 14008, pp. 423–447, 2023. [doi:10.1007/978-3-031-30589-4_15](https://doi.org/10.1007/978-3-031-30589-4_15). Recovers SIDH and SIKE secret keys by using the torsion-point images those schemes publish beside a secret isogeny of fixed degree; Problem 4 explains why this broke SIDH without solving the fixed-degree problem itself.
+- **Why hashing into the graph is still open.** Jeremy Booher, Ross Bowden, Javad Doliskani, Tako Boris Fouotsa, Steven D. Galbraith, Sabrina Kunzweiler, Simon-Philipp Merz, Christophe Petit, Benjamin Smith, Katherine E. Stange, Yan Bo Ti, Christelle Vincent, José Felipe Voloch, Charlotte Weitkämper, Lukas Zobernig. Failing to Hash Into Supersingular Isogeny Graphs. The Computer Journal 67(8), pp. 2702–2719, 2024. [doi:10.1093/comjnl/bxae038](https://doi.org/10.1093/comjnl/bxae038). Documents failed attempts to hash into the supersingular isogeny graph without revealing the endomorphism ring or a path to a curve of known ring, the open problem behind Problem 5, where the message walk always knows its own way back.
+- **Original CSIDH group action.** Wouter Castryck, Tanja Lange, Chloe Martindale, Lorenz Panny, Joost Renes. CSIDH: An Efficient Post-Quantum Commutative Group Action. Advances in Cryptology – ASIACRYPT 2018, LNCS 11274, pp. 395–427, 2018. [doi:10.1007/978-3-030-03332-3_15](https://doi.org/10.1007/978-3-030-03332-3_15). Builds a commutative group action on supersingular curves defined over a prime field and uses it for non-interactive Diffie–Hellman key exchange; it is the group action that Problem 6 draws on the GF(431) spine.
+- **Quantum hidden-shift attack.** Greg Kuperberg. A Subexponential-Time Quantum Algorithm for the Dihedral Hidden Subgroup Problem. SIAM Journal on Computing 35(1), pp. 170–188, 2005. [doi:10.1137/s0097539703436345](https://doi.org/10.1137/s0097539703436345). Solves the dihedral hidden subgroup problem, and the hidden shift problem in any finitely generated abelian group, in subexponential quantum time; Problem 6 cites it as the quantum attack that a commutative group action such as CSIDH's admits.
+
+<!-- END GENERATED FURTHER READING -->
+
 ## Related Demos
 
-- [crypto-lab-isogeny-gate](https://systemslibrarian.github.io/crypto-lab-isogeny-gate/) — a working toy CSIDH key exchange and the SIDH/Castryck–Decru story
-- [crypto-lab-ec-point-arithmetic](https://systemslibrarian.github.io/crypto-lab-ec-point-arithmetic/) — the elliptic-curve group law this builds on
-- [crypto-lab-pq-families](https://systemslibrarian.github.io/crypto-lab-pq-families/) — where isogenies sit among the post-quantum families
+<!-- BEGIN GENERATED RELATED DEMOS -->
+
+- [Isogeny Gate](https://systemslibrarian.github.io/crypto-lab-isogeny-gate/)
+- [Point Arithmetic](https://systemslibrarian.github.io/crypto-lab-ec-point-arithmetic/)
+- [PQ Families](https://systemslibrarian.github.io/crypto-lab-pq-families/)
+
+<!-- END GENERATED RELATED DEMOS -->
 
 ## Build & Verify
 

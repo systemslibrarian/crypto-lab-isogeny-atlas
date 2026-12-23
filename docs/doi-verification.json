@@ -1,0 +1,141 @@
+{
+  "checkedUtc": "2026-12-23",
+  "scope": "Bibliographic checks for the DOI entries of Further reading (src/reading.json): title, first author and year against the OpenAlex record of each DOI and the Master Catalog row, and each note against the OpenAlex abstract or, where OpenAlex has no abstract, its keywords. No change to the lab's mathematics, exhibits or research claims.",
+  "records": [
+    {
+      "doi": "10.1007/s00145-007-9002-x",
+      "title": "Cryptographic Hash Functions from Expander Graphs",
+      "authors": [
+        "Denis X. Charles",
+        "Kristin E. Lauter",
+        "Eyal Z. Goren"
+      ],
+      "year": 2009,
+      "venue": "Journal of Cryptology",
+      "volume": "22",
+      "issue": "1",
+      "pages": "93–113",
+      "catalogId": "EP2006-0021",
+      "citation": "Denis X. Charles, Kristin E. Lauter, Eyal Z. Goren. Cryptographic Hash Functions from Expander Graphs. Journal of Cryptology 22(1), pp. 93–113, 2009.",
+      "checkedUtc": "2026-12-23",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1007/s00145-007-9002-x",
+      "yearNote": "OpenAlex gives 2007, the online-first year; the cited year is that of volume 22, issue 1. The Master Catalog row (ePrint 2006/021) gives 2006 and lists the authors in the ePrint order Charles, Goren, Lauter; the published version lists Charles, Lauter, Goren."
+    },
+    {
+      "doi": "10.1007/s10623-014-0010-1",
+      "title": "Computing isogenies between supersingular elliptic curves over F_p",
+      "authors": [
+        "Christina Delfs",
+        "Steven D. Galbraith"
+      ],
+      "year": 2016,
+      "venue": "Designs, Codes and Cryptography",
+      "volume": "78",
+      "issue": "2",
+      "pages": "425–440",
+      "catalogId": "ARX-1310.7789v1",
+      "citation": "Christina Delfs, Steven D. Galbraith. Computing Isogenies between Supersingular Elliptic Curves over F_p. Designs, Codes and Cryptography 78(2), pp. 425–440, 2016.",
+      "checkedUtc": "2026-12-23",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1007/s10623-014-0010-1",
+      "yearNote": "OpenAlex gives 2014, the online-first year; the cited year is that of volume 78, issue 2. The Master Catalog row is the arXiv version (10.48550/arXiv.1310.7789, 2013); the published version is cited instead."
+    },
+    {
+      "doi": "10.1109/focs52979.2021.00109",
+      "title": "The supersingular isogeny path and endomorphism ring problems are equivalent",
+      "authors": [
+        "Benjamin Wesolowski"
+      ],
+      "year": 2022,
+      "venue": "2021 IEEE 62nd Annual Symposium on Foundations of Computer Science (FOCS)",
+      "pages": "1100–1111",
+      "catalogId": "EP2021-0919",
+      "citation": "Benjamin Wesolowski. The supersingular isogeny path and endomorphism ring problems are equivalent. 2021 IEEE 62nd Annual Symposium on Foundations of Computer Science (FOCS), pp. 1100–1111, 2022.",
+      "checkedUtc": "2026-12-23",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1109/focs52979.2021.00109",
+      "yearNote": "FOCS 2021 proceedings; OpenAlex gives publication year 2022. The Master Catalog row gives 2021."
+    },
+    {
+      "doi": "10.1007/978-3-031-30589-4_15",
+      "title": "An Efficient Key Recovery Attack on SIDH",
+      "authors": [
+        "Wouter Castryck",
+        "Thomas Decru"
+      ],
+      "year": 2023,
+      "venue": "Advances in Cryptology – EUROCRYPT 2023",
+      "series": "LNCS 14008",
+      "pages": "423–447",
+      "catalogId": "CL235",
+      "citation": "Wouter Castryck, Thomas Decru. An Efficient Key Recovery Attack on SIDH. Advances in Cryptology – EUROCRYPT 2023, LNCS 14008, pp. 423–447, 2023.",
+      "checkedUtc": "2026-12-23",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1007/978-3-031-30589-4_15",
+      "yearNote": "The Master Catalog row (CL235) is the ePrint 2022/975 version with no DOI and year 2022; the published EUROCRYPT 2023 version and its DOI are cited."
+    },
+    {
+      "doi": "10.1093/comjnl/bxae038",
+      "title": "Failing to Hash Into Supersingular Isogeny Graphs",
+      "authors": [
+        "Jeremy Booher",
+        "Ross Bowden",
+        "Javad Doliskani",
+        "Tako Boris Fouotsa",
+        "Steven D. Galbraith",
+        "Sabrina Kunzweiler",
+        "Simon-Philipp Merz",
+        "Christophe Petit",
+        "Benjamin Smith",
+        "Katherine E. Stange",
+        "Yan Bo Ti",
+        "Christelle Vincent",
+        "José Felipe Voloch",
+        "Charlotte Weitkämper",
+        "Lukas Zobernig"
+      ],
+      "year": 2024,
+      "venue": "The Computer Journal",
+      "volume": "67",
+      "issue": "8",
+      "pages": "2702–2719",
+      "catalogId": "EP2022-0518",
+      "citation": "Jeremy Booher, Ross Bowden, Javad Doliskani, Tako Boris Fouotsa, Steven D. Galbraith, Sabrina Kunzweiler, Simon-Philipp Merz, Christophe Petit, Benjamin Smith, Katherine E. Stange, Yan Bo Ti, Christelle Vincent, José Felipe Voloch, Charlotte Weitkämper, Lukas Zobernig. Failing to Hash Into Supersingular Isogeny Graphs. The Computer Journal 67(8), pp. 2702–2719, 2024.",
+      "checkedUtc": "2026-12-23",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1093/comjnl/bxae038",
+      "yearNote": "The Master Catalog row gives 2022, the year of ePrint 2022/518; the DOI is the catalog row's own."
+    },
+    {
+      "doi": "10.1007/978-3-030-03332-3_15",
+      "title": "CSIDH: An Efficient Post-Quantum Commutative Group Action",
+      "authors": [
+        "Wouter Castryck",
+        "Tanja Lange",
+        "Chloe Martindale",
+        "Lorenz Panny",
+        "Joost Renes"
+      ],
+      "year": 2018,
+      "venue": "Advances in Cryptology – ASIACRYPT 2018",
+      "series": "LNCS 11274",
+      "pages": "395–427",
+      "catalogId": "EP2018-0383",
+      "citation": "Wouter Castryck, Tanja Lange, Chloe Martindale, Lorenz Panny, Joost Renes. CSIDH: An Efficient Post-Quantum Commutative Group Action. Advances in Cryptology – ASIACRYPT 2018, LNCS 11274, pp. 395–427, 2018.",
+      "checkedUtc": "2026-12-23",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1007/978-3-030-03332-3_15"
+    },
+    {
+      "doi": "10.1137/s0097539703436345",
+      "title": "A Subexponential-Time Quantum Algorithm for the Dihedral Hidden Subgroup Problem",
+      "authors": [
+        "Greg Kuperberg"
+      ],
+      "year": 2005,
+      "venue": "SIAM Journal on Computing",
+      "volume": "35",
+      "issue": "1",
+      "pages": "170–188",
+      "catalogId": "CL30787",
+      "citation": "Greg Kuperberg. A Subexponential-Time Quantum Algorithm for the Dihedral Hidden Subgroup Problem. SIAM Journal on Computing 35(1), pp. 170–188, 2005.",
+      "checkedUtc": "2026-12-23",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1137/s0097539703436345"
+    }
+  ]
+}
